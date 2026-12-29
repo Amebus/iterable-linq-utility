@@ -3,11 +3,13 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
 	resolve: {
-		alias: {
-			'@': resolve(import.meta.dirname, 'src'),
-			// The benches run the built bundle, as users do.
-			'iterable-linq-utility': resolve(import.meta.dirname, 'dist/iterable-linq-utility.js')
-		}
+		// The benches and the package specs run the built bundles, as users do.
+		// The aliases are exact: a string alias would also match the subpaths of the package.
+		alias: [
+			{ find: /^@\//, replacement: `${resolve(import.meta.dirname, 'src')}/` },
+			{ find: /^iterable-linq-utility$/, replacement: resolve(import.meta.dirname, 'dist/iterable-linq-utility.js') },
+			{ find: /^iterable-linq-utility\/functions$/, replacement: resolve(import.meta.dirname, 'dist/modules/functions/index.js') }
+		]
 	},
 	test: {
 		coverage: {

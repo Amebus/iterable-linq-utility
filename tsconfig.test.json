@@ -6,7 +6,8 @@
 		"noImplicitAny": false,
 		"paths": {
 			"@/*": ["./src/*"],
-			"iterable-linq-utility": ["./src/index.ts"]
+			"iterable-linq-utility": ["./src/index.ts"],
+			"iterable-linq-utility/functions": ["./src/functions/index.ts"]
 		},
 		"types": ["node"]
 	},

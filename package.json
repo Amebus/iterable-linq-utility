@@ -16,13 +16,34 @@
         "types": "./dist/index.d.cts",
         "default": "./dist/iterable-linq-utility.umd.cjs"
       }
+    },
+    "./functions": {
+      "import": {
+        "types": "./dist/functions.d.ts",
+        "default": "./dist/modules/functions/index.js"
+      },
+      "require": {
+        "types": "./dist/functions.d.cts",
+        "default": "./dist/functions.cjs"
+      }
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "functions": [
+        "./dist/functions.d.ts"
+      ]
     }
   },
   "files": [
     "dist"
   ],
+  "sideEffects": [
+    "./dist/iterable-linq-utility.js",
+    "./dist/iterable-linq-utility.umd.cjs"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && vite build && cp dist/index.d.ts dist/index.d.cts",
+    "build": "tsc -p tsconfig.build.json && vite build && vite build -c vite.functions.config.ts && cp dist/index.d.ts dist/index.d.cts && cp dist/functions.d.ts dist/functions.d.cts",
     "check:package": "attw --pack .",
     "check:changeset": "changeset status --since=origin/main",
     "check:commits": "node scripts/check-commits.ts",
