@@ -1,6 +1,6 @@
 # Package formats and type declarations
 
-* Status: accepted
+* Status: accepted, amended by [ADR 0039](0039-raw-functions-from-a-subpath.md)
 * Deciders: Amebus
 * Date: 2026-09-28
 
