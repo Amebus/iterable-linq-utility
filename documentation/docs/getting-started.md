@@ -76,6 +76,14 @@ pnpm i iterable-linq-utility
     IterableLinq.from([1, 2, 3, 4]).map(v => v * 10).collectToArray(); // [10, 20, 30, 40]
     ```
 
+The raw functions, the same operations without the chain, are also published from `iterable-linq-utility/functions`: a bundler keeps only the functions imported (see the [API Reference](api-reference/index.md)).
+
+```ts
+import { collectToArray, map } from 'iterable-linq-utility/functions';
+
+collectToArray(map([1, 2, 3, 4], v => v * 10)); // [10, 20, 30, 40]
+```
+
 The library works with TypeScript `moduleResolution` set to `node10`, `node16`/`nodenext` (both ESM and CommonJS) and `bundler`.
 
 ## Where to go from here

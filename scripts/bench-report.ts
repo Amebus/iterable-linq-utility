@@ -43,7 +43,8 @@ function environment(): IEnvironment {
 }
 
 rmSync(REPORT, { recursive: true, force: true });
-run('pnpm', ['exec', 'vite', 'build', '--logLevel', 'error']);
+// the whole build: the root build alone would empty dist, and the subpath with it
+run('pnpm', ['build']);
 // BENCH_SAVE would overwrite the baselines that the report compares with
 run('pnpm', ['exec', 'vitest', 'bench', '--run', ...process.argv.slice(2)], { ...process.env, BENCH_REPORT: REPORT, BENCH_SAVE: '' });
 

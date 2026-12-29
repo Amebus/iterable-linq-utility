@@ -16,14 +16,35 @@
         "types": "./dist/index.d.cts",
         "default": "./dist/iterable-linq-utility.umd.cjs"
       }
+    },
+    "./functions": {
+      "import": {
+        "types": "./dist/functions.d.ts",
+        "default": "./dist/modules/functions/index.js"
+      },
+      "require": {
+        "types": "./dist/functions.d.cts",
+        "default": "./dist/functions.cjs"
+      }
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "functions": [
+        "./dist/functions.d.ts"
+      ]
     }
   },
   "files": [
     "dist"
   ],
+  "sideEffects": [
+    "./dist/iterable-linq-utility.js",
+    "./dist/iterable-linq-utility.umd.cjs"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && vite build && cp dist/index.d.ts dist/index.d.cts",
-    "check:package": "attw --pack .",
+    "build": "tsc -p tsconfig.build.json && vite build && vite build -c vite.functions.config.ts && tsc -p tsconfig.types.json && api-extractor run --local -c api-extractor.functions.json && rm -rf dist/.types && cp dist/index.d.ts dist/index.d.cts && node scripts/fix-functions-types.ts",
+    "check:package": "attw --pack . && tsc -p test/package/types",
     "check:changeset": "changeset status --since=origin/main",
     "check:commits": "node scripts/check-commits.ts",
     "check:since": "node scripts/check-since.ts",
@@ -35,8 +56,8 @@
     "release:version": "changeset version && node scripts/set-since.ts",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",
     "test": "vitest run",
-    "bench": "vite build --logLevel error && vitest bench --run",
-    "bench:baseline": "vite build --logLevel error && BENCH_SAVE=1 vitest bench --run",
+    "bench": "pnpm build && vitest bench --run",
+    "bench:baseline": "pnpm build && BENCH_SAVE=1 vitest bench --run",
     "bench:report": "node scripts/bench-report.ts",
     "test:coverage": "vitest run --coverage",
     "test:ui": "vitest --ui"
