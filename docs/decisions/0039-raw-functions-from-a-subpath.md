@@ -32,10 +32,10 @@ How should the raw functions be published, so that a user imports them as they a
 Chosen option: "B: one subpath, `iterable-linq-utility/functions`".
 
 * `package.json` `exports["./functions"]`: `import` serves `dist/modules/functions/index.js` with `dist/functions.d.ts`, `require` serves `dist/functions.cjs` with `dist/functions.d.cts`. `typesVersions` maps `functions` to `dist/functions.d.ts` for `node10`, which ignores `exports`.
-* `vite.functions.config.ts` builds `src/functions/index.ts` after the root: ESM with one file per module (`preserveModules`) under `dist/modules/`, and one CommonJS file. `vite-plugin-dts` bundles its declarations into one file, copied to `.d.cts` as for the root.
+* `vite.functions.config.ts` builds `src/functions/index.ts` after the root: ESM with one file per module (`preserveModules`) under `dist/modules/`, and one CommonJS file. api-extractor (`api-extractor.functions.json`) bundles its declarations, emitted by `tsconfig.types.json`, into `dist/functions.d.ts`; `scripts/fix-functions-types.ts` declares the functions named with a reserved word (`with`) under another name exported with an alias, and copies the file to `.d.cts`.
 * `sideEffects` lists only the two root bundles: the modules of `src/functions`, `src/iterators` and `src/utils` run nothing at import.
 * The root entry, its UMD global `IterableLinq` and `Functions` are unchanged.
-* `test/package/` checks the built subpath: it exports every function of `src/functions/index.ts`, and works through `import` and `require`.
+* `test/package/` checks the built package: the subpath exports every function of `src/functions/index.ts` and works through `import` and `require`, and `pnpm check:package` type-checks a consumer of both entry points against the published declarations, from ESM and CommonJS.
 
 ### Positive Consequences
 
@@ -45,9 +45,9 @@ Chosen option: "B: one subpath, `iterable-linq-utility/functions`".
 
 ### Negative Consequences
 
-* The internals (`src/iterators`, `src/utils`) are published twice: in the root bundles and in `dist/modules/`. A project that imports both entry points carries both copies
+* The internals (`src/iterators`, `src/utils`) are published twice: in the root bundles and in `dist/modules/`. A project that imports both entry points carries both copies, and an iterable created by one copy (a `sort`, a `memoize`, a `materialize`) is not recognised by the `instanceof` checks of the other: the result is the same, without the shortcut
 * A function can be imported alone only through a bundler that removes unused modules; without a bundler the whole subpath is loaded
-* The build has a second Vite configuration, and the declarations of the subpath are renamed when written, because the bundled declaration file of every entry is named `index.d.ts`
+* The build has a second Vite configuration and a second bundling of the declarations, outside `vite-plugin-dts`, which bundles the declaration file named by `types` in `package.json`, the root's; api-extractor writes a function exported as a reserved word as an invalid declaration, which a script of the build corrects
 
 ## Pros and Cons of the Options
 

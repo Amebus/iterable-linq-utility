@@ -1,0 +1,11 @@
+{
+	// The declarations of src, the input of api-extractor for the iterable-linq-utility/functions subpath (ADR 0039)
+	"extends": "./tsconfig.build.json",
+	"compilerOptions": {
+		"noEmit": false,
+		"declaration": true,
+		"emitDeclarationOnly": true,
+		"rootDir": "src",
+		"outDir": "dist/.types"
+	}
+}

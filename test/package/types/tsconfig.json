@@ -1,0 +1,13 @@
+{
+	// The published declarations, as a user reads them: no paths to src, and the declarations are checked too.
+	"compilerOptions": {
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
+		"target": "es2022",
+		"strict": true,
+		"noEmit": true,
+		"skipLibCheck": false,
+		"types": []
+	},
+	"files": ["esm.ts", "cjs.cts"]
+}

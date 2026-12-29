@@ -43,8 +43,8 @@
     "./dist/iterable-linq-utility.umd.cjs"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && vite build && vite build -c vite.functions.config.ts && cp dist/index.d.ts dist/index.d.cts && cp dist/functions.d.ts dist/functions.d.cts",
-    "check:package": "attw --pack .",
+    "build": "tsc -p tsconfig.build.json && vite build && vite build -c vite.functions.config.ts && tsc -p tsconfig.types.json && api-extractor run --local -c api-extractor.functions.json && rm -rf dist/.types && cp dist/index.d.ts dist/index.d.cts && node scripts/fix-functions-types.ts",
+    "check:package": "attw --pack . && tsc -p test/package/types",
     "check:changeset": "changeset status --since=origin/main",
     "check:commits": "node scripts/check-commits.ts",
     "check:since": "node scripts/check-since.ts",
