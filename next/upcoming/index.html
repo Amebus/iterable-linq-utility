@@ -83,7 +83,7 @@
           <div class="md-banner__inner md-grid md-typeset">
             
             This is the <strong>next</strong> version:
-    <a href="../upcoming/">1 unreleased change since 0.14.0</a>
+    <a href="../upcoming/">2 unreleased changes since 0.14.0</a>
           </div>
           
         </aside>
@@ -1303,6 +1303,7 @@
 <h2 id="minor-changes">Minor changes<a class="headerlink" href="#minor-changes" title="Permanent link">⚓︎</a></h2>
 <ul>
 <li><code>collectToMap(keySelector, valueSelector, options)</code> and <code>collectToMap(keySelector, options)</code> accept a <code>merge(existing, incoming, key)</code> function in their options: when a key is repeated, it receives the value stored and the new selected value, and returns the value to store, to keep the first value, combine the values or throw, like the merge function of Java <code>Collectors.toMap</code> (<a href="https://github.com/Amebus/iterable-linq-utility/issues/167">#167</a>). (<a href="https://github.com/Amebus/iterable-linq-utility/pull/229">#229</a>)</li>
+<li>The raw functions can be imported from <code>iterable-linq-utility/functions</code>, as in <code>import { map, filter } from 'iterable-linq-utility/functions'</code>, from ESM and CommonJS: a bundler keeps only the functions used, while <code>Functions</code> from the root is unchanged (<a href="https://github.com/Amebus/iterable-linq-utility/issues/89">#89</a>). (<a href="https://github.com/Amebus/iterable-linq-utility/pull/232">#232</a>)</li>
 </ul>
 
 
