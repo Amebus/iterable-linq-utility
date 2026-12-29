@@ -3,7 +3,7 @@
 The library has two ways to use every operation:
 
 - **the chain**: the functions below return an `IIterableLinq`, a lazy and re-runnable wrapper whose methods compose an **O~s~C**;
-- **the raw functions** in `Functions`: the same operations as plain functions over any `Iterable`, without the wrapper.
+- **the raw functions**, from `iterable-linq-utility/functions` or in `Functions`: the same operations as plain functions over any `Iterable`, without the wrapper.
 
 === "Chain"
 
@@ -20,11 +20,19 @@ The library has two ways to use every operation:
 === "Raw Functions"
 
     ```typescript
+    import { collectToArray, filter, map } from 'iterable-linq-utility/functions';
+
+    const evens = filter([1, 2, 3, 4], v => v % 2 === 0);
+    collectToArray(map(evens, v => v * 10));
+    // [20, 40]
+    ```
+
+    Imported from `iterable-linq-utility/functions`, a bundler keeps only the functions used; `import * as Functions from 'iterable-linq-utility/functions'` keeps them too. `Functions` from the root holds the same functions, together with the chain:
+
+    ```typescript
     import { Functions } from 'iterable-linq-utility';
 
-    const evens = Functions.filter([1, 2, 3, 4], v => v % 2 === 0);
-    Functions.collectToArray(Functions.map(evens, v => v * 10));
-    // [20, 40]
+    Functions.collectToArray(Functions.map([1, 2], v => v * 10)); // [10, 20]
     ```
 
 The operations are grouped by what they do:
