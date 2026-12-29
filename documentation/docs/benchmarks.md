@@ -7,7 +7,7 @@ The benchmarks use [Vitest benchmarking](https://vitest.dev/guide/benchmarking) 
 
 Every table compares the library with a native reference (an array method or a hand-written loop) and, where it exists, with the raw function in `Functions`.
 
-The benchmarks measure the built bundle (`dist/iterable-linq-utility.js`), the same code that users run. The `bench` scripts build it first.
+The benchmarks measure the built bundle (`dist/iterable-linq-utility.js`), the same code that users run. The `bench` scripts run `pnpm build` first.
 
 ## Run
 

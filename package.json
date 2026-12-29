@@ -56,8 +56,8 @@
     "release:version": "changeset version && node scripts/set-since.ts",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",
     "test": "vitest run",
-    "bench": "vite build --logLevel error && vitest bench --run",
-    "bench:baseline": "vite build --logLevel error && BENCH_SAVE=1 vitest bench --run",
+    "bench": "pnpm build && vitest bench --run",
+    "bench:baseline": "pnpm build && BENCH_SAVE=1 vitest bench --run",
     "bench:report": "node scripts/bench-report.ts",
     "test:coverage": "vitest run --coverage",
     "test:ui": "vitest --ui"
